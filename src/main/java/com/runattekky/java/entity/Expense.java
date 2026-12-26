@@ -28,12 +28,14 @@ public class Expense {
     return amount;
   }
 
-  public void setDescription(String description) {
+  public Expense setDescription(String description) {
     this.description = description;
+    return this;
   }
 
-  public void setAmount(int amount) {
+  public Expense setAmount(int amount) {
     this.amount = amount;
+    return this;
   }
 
   public Instant getCreatedAt() {

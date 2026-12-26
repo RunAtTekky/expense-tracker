@@ -12,6 +12,8 @@ public interface ExpenseManager {
 
   void deleteExpense(int id);
 
+  Expense getExpense(int id);
+
   List<Expense> listExpenses();
 
   String summary();

@@ -14,8 +14,10 @@ public class ExpenseTrackerCLI {
     expenseManager.addExpense("Dinner", 10);
 
     var list = expenseManager.listExpenses();
-
     prettyPrint(list);
+
+    System.out.println(expenseManager.summary());
+    System.out.println(expenseManager.summary(12));
   }
 
   static void prettyPrint(List<Expense> list) {
