@@ -46,6 +46,10 @@ public class Expense {
     return updatedAt;
   }
 
+  public int getExpenseId() {
+    return expenseId;
+  }
+
   @Override
   public String toString() {
     LocalDate createdAtDate = LocalDate.ofInstant(createdAt, ZoneId.systemDefault());

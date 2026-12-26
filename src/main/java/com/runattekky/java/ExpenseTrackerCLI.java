@@ -18,6 +18,8 @@ public class ExpenseTrackerCLI {
 
     System.out.println(expenseManager.summary());
     System.out.println(expenseManager.summary(12));
+
+    expenseManager.saveToStore();
   }
 
   static void prettyPrint(List<Expense> list) {

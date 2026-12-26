@@ -2,6 +2,7 @@ package com.runattekky.java.service;
 
 import com.runattekky.java.entity.Expense;
 
+import java.nio.file.Path;
 import java.util.List;
 
 public interface ExpenseManager {
@@ -19,4 +20,6 @@ public interface ExpenseManager {
   String summary();
 
   String summary(Integer month);
+
+  void saveToStore();
 }

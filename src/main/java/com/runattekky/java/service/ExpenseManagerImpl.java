@@ -1,19 +1,77 @@
 package com.runattekky.java.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.runattekky.java.entity.Expense;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.Month;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class ExpenseManagerImpl implements ExpenseManager {
 
   AtomicInteger nextId = new AtomicInteger(1);
   Map<Integer, Expense> expenseMap = new HashMap<>();
+
+  ObjectMapper mapper = new ObjectMapper();
+
+  private static Path FILE_PATH;
+
+  public ExpenseManagerImpl() {
+    FILE_PATH = Path.of("src/main/resources/expenses.json");
+    this(FILE_PATH);
+  }
+
+  ExpenseManagerImpl(Path file) {
+    try {
+      // Create directory; silently fail if already exists
+      Files.createDirectories(file.getParent());
+
+      // Check if file exists; if not: create file
+      if (Files.notExists(file)) {
+        Files.createFile(file);
+      }
+
+      String json = Files.readString(file);
+      List<Expense> expenses = mapper.readValue(json, new TypeReference<List<Expense>>() {});
+
+      expenseMap = toExpenseMap(expenses);
+    } catch (IOException e) {
+      throw new IllegalStateException(e);
+    }
+  }
+
+  private static Map<Integer, Expense> toExpenseMap(List<Expense> expenses) {
+    return expenses.stream()
+            .collect(Collectors.toMap(
+                    Expense::getExpenseId,
+                    Function.identity()
+            ));
+  }
+
+  @Override
+  public void saveToStore() {
+    saveToStore(FILE_PATH);
+  }
+
+  private void saveToStore(Path file) {
+    try {
+      String json = mapper.writeValueAsString(listExpenses());
+      Files.writeString(file, json);
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+  }
 
   @Override
   public void addExpense(String description, int amount) {
