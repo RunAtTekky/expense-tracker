@@ -25,13 +25,17 @@ public class Expense {
     return amount;
   }
 
-  public void setDescription(String description) {
-    this.description = description;
+  public void setAmount(int amount) {
+    this.amount = amount;
     updatedAt = Instant.now();
   }
 
-  public void setAmount(int amount) {
-    this.amount = amount;
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
     updatedAt = Instant.now();
   }
 
