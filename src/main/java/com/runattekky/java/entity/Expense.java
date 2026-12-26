@@ -21,22 +21,18 @@ public class Expense {
     this.updatedAt = Instant.now();
   }
 
-  public String getDescription() {
-    return description;
-  }
-
   public int getAmount() {
     return amount;
   }
 
-  public Expense setDescription(String description) {
+  public void setDescription(String description) {
     this.description = description;
-    return this;
+    updatedAt = Instant.now();
   }
 
-  public Expense setAmount(int amount) {
+  public void setAmount(int amount) {
     this.amount = amount;
-    return this;
+    updatedAt = Instant.now();
   }
 
   public Instant getCreatedAt() {

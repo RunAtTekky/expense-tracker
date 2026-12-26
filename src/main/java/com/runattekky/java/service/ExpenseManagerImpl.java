@@ -12,8 +12,6 @@ import java.nio.file.Path;
 import java.time.Instant;
 import java.time.Month;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -22,8 +20,8 @@ import java.util.stream.Collectors;
 
 public class ExpenseManagerImpl implements ExpenseManager {
 
-  AtomicInteger nextId = new AtomicInteger(1);
-  Map<Integer, Expense> expenseMap = new HashMap<>();
+  AtomicInteger nextId;
+  Map<Integer, Expense> expenseMap;
 
   ObjectMapper mapper = new ObjectMapper()
           .registerModule(new JavaTimeModule())
@@ -47,16 +45,13 @@ public class ExpenseManagerImpl implements ExpenseManager {
       }
 
       String json = Files.readString(file);
-      List<Expense> expenses = mapper.readValue(json, new TypeReference<List<Expense>>() {});
+      List<Expense> expenses = mapper.readValue(json, new TypeReference<>() {});
 
       int maxExpenseId = expenses.stream()
               .mapToInt(Expense::getExpenseId)
               .max().orElse(1);
 
       nextId = new AtomicInteger(maxExpenseId + 1);
-
-      System.out.println("These are the expenses loaded from file: " + file);
-      System.out.println(expenses);
 
       expenseMap = toExpenseMap(expenses);
     } catch (IOException e) {
@@ -95,9 +90,9 @@ public class ExpenseManagerImpl implements ExpenseManager {
 
   @Override
   public void updateExpense(int id, String description, int amount) {
-    getExpense(id)
-            .setDescription(description)
-            .setAmount(amount);
+    Expense expense = getExpense(id);
+    expense.setDescription(description);
+    expense.setAmount(amount);
   }
 
   @Override
@@ -132,7 +127,9 @@ public class ExpenseManagerImpl implements ExpenseManager {
 
   private int calculateSummary(Month month) {
     return listExpenses().stream()
-            .filter(expense -> month == null || getMonth(expense.getCreatedAt()).equals(month))
+            .filter(expense -> month == null
+                    || getMonth(expense.getCreatedAt()).equals(month)
+                    || getMonth(expense.getUpdatedAt()).equals(month))
             .map(Expense::getAmount)
             .mapToInt(Integer::intValue)
             .sum();

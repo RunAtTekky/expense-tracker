@@ -2,7 +2,6 @@ package com.runattekky.java.service;
 
 import com.runattekky.java.entity.Expense;
 
-import java.nio.file.Path;
 import java.util.List;
 
 public interface ExpenseManager {
