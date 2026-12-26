@@ -9,31 +9,35 @@ import java.util.concurrent.Callable;
 public class Update implements Callable<Integer> {
   private final ExpenseManager expenseManager;
 
-  @CommandLine.Option(names = {"--id", "-i"})
+  @CommandLine.Option(names = {"--id", "-i"}, required = true)
   private Integer expenseId;
 
-  @CommandLine.Option(names = {"--description", "-d"})
-  private String description;
+  @CommandLine.Spec
+  private static CommandLine.Model.CommandSpec spec;
 
-  @CommandLine.Option(names = {"--amount", "-a"})
-  private Integer amount;
+  static class Changes {
+    @CommandLine.Option(names = {"--description", "-d"})
+    private String description;
 
+    private Integer amount;
+
+
+    @CommandLine.Option(names = {"--amount", "-a"})
+    void setAmount(Integer amount) {
+      if (amount <= 0) {
+        throw new CommandLine.ParameterException(spec.commandLine(),
+                "Amount must be positive, but was " + amount);
+      }
+      this.amount = amount;
+    }
+  }
+
+  @CommandLine.ArgGroup(exclusive = false, multiplicity = "1")
+  private Changes changes;
 
   @Override
   public Integer call() throws Exception {
-    if (expenseId == null) {
-      System.out.println("No ID provided.");
-      return 1;
-    }
-    if (amount == null && description == null) {
-      System.out.println("Nothing to update.");
-      return 1;
-    }
-    if (amount != null && amount <= 0) {
-      System.out.println("Amount should be positive. amount given: " + amount);
-      return 1;
-    }
-    expenseManager.updateExpense(expenseId, description, amount);
+    expenseManager.updateExpense(expenseId, changes.description, changes.amount);
     expenseManager.saveToStore();
     return 0;
   }

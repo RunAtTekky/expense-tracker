@@ -8,24 +8,14 @@ import java.util.concurrent.Callable;
 @CommandLine.Command(name = "add")
 public class Add implements Callable<Integer> {
 
-  @CommandLine.Option(names = {"--description", "-d"})
+  @CommandLine.Option(names = {"--description", "-d"}, required = true)
   private String description;
 
-  @CommandLine.Option(names = {"--amount", "-a"})
+  @CommandLine.Option(names = {"--amount", "-a"}, required = true)
   private int amount;
 
   @Override
   public Integer call() throws Exception {
-    if (description == null) {
-      System.out.println("Description can not be empty");
-      return 1;
-    }
-
-    if (amount <= 0) {
-      System.out.println("Amount should be positive. amount: " + amount);
-      return 1;
-    }
-
     expenseManager.addExpense(description, amount);
     expenseManager.saveToStore();
     return 0;

@@ -9,7 +9,7 @@ import java.util.concurrent.Callable;
 public class Delete implements Callable<Integer> {
   private final ExpenseManager expenseManager;
 
-  @CommandLine.Option(names = {"--id", "-i"})
+  @CommandLine.Option(names = {"--id", "-i"}, required = true)
   private int expenseId;
 
   @Override
