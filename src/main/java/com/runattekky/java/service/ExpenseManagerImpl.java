@@ -42,6 +42,7 @@ public class ExpenseManagerImpl implements ExpenseManager {
       // Check if file exists; if not: create file
       if (Files.notExists(file)) {
         Files.createFile(file);
+        Files.writeString(file, "[]");
       }
 
       String json = Files.readString(file);

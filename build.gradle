@@ -30,4 +30,5 @@ compileJava {
 
 application {
     mainClass = 'com.runattekky.java.cli.ExpenseTrackerCLI'
+    applicationName = 'expense-tracker'
 }
