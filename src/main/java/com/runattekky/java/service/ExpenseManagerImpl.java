@@ -51,26 +51,27 @@ public class ExpenseManagerImpl implements ExpenseManager {
 
   @Override
   public String summary() {
-    return "Total expenses: " + listExpenses().stream()
-            .map(Expense::getAmount)
-            .mapToInt(Integer::intValue)
-            .sum();
+    return "Total expenses: " + calculateSummary(null);
   }
 
   @Override
   public String summary(Integer month) {
-    return "Total expenses for month " + getMonth(month) + ": " + listExpenses().stream()
-            .filter(expense -> getMonth(expense.getCreatedAt()).equals(getMonth(month)))
+    return "Total expenses for month " + getMonth(month) + ": " + calculateSummary(getMonth(month));
+  }
+
+  private int calculateSummary(Month month) {
+    return listExpenses().stream()
+            .filter(expense -> month == null || getMonth(expense.getCreatedAt()).equals(month))
             .map(Expense::getAmount)
             .mapToInt(Integer::intValue)
             .sum();
   }
 
-  private String getMonth(Instant instant) {
-    return instant.atZone(ZoneId.systemDefault()).getMonth().toString();
+  private Month getMonth(Instant instant) {
+    return instant.atZone(ZoneId.systemDefault()).getMonth();
   }
 
-  private String getMonth(Integer month) {
-    return Month.of(month).toString();
+  private Month getMonth(Integer month) {
+    return Month.of(month);
   }
 }
