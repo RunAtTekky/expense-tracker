@@ -16,6 +16,16 @@ public class Add implements Callable<Integer> {
 
   @Override
   public Integer call() throws Exception {
+    if (description == null) {
+      System.out.println("Description can not be empty");
+      return 1;
+    }
+
+    if (amount <= 0) {
+      System.out.println("Amount should be positive. amount: " + amount);
+      return 1;
+    }
+
     expenseManager.addExpense(description, amount);
     expenseManager.saveToStore();
     return 0;

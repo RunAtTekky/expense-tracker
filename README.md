@@ -30,6 +30,8 @@ expense-tracker add -d "dinner" -a 20
 
 # Update the expense
 expense-tracker update --id 2 -d "dinner" -a 15 
+expense-tracker update --id 2 -d "lunch"
+expense-tracker update --id 2 -a 20
 
 # Delete the expense
 expense-tracker delete --id 1

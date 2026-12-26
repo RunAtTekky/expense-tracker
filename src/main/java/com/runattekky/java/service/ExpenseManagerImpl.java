@@ -91,10 +91,10 @@ public class ExpenseManagerImpl implements ExpenseManager {
   }
 
   @Override
-  public void updateExpense(int id, String description, int amount) {
+  public void updateExpense(int id, String description, Integer amount) {
     Expense expense = getExpense(id);
-    expense.setDescription(description);
-    expense.setAmount(amount);
+    if (description != null) expense.setDescription(description);
+    if (amount != null) expense.setAmount(amount);
   }
 
   @Override

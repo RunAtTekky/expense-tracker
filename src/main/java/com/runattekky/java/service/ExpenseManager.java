@@ -8,7 +8,7 @@ public interface ExpenseManager {
 
   void addExpense(String description, int amount);
 
-  void updateExpense(int id, String description, int amount);
+  void updateExpense(int id, String description, Integer amount);
 
   void deleteExpense(int id);
 
