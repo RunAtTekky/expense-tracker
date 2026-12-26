@@ -21,6 +21,7 @@ public class ExpenseTrackerCLI implements Callable<Integer> {
     cmd.addSubcommand(new Update(expenseManager));
     cmd.addSubcommand(new Delete(expenseManager));
     cmd.addSubcommand(new Summary(expenseManager));
+    cmd.addSubcommand(new List(expenseManager));
 
     int exitCode = cmd.execute(args);
     System.exit(exitCode);
