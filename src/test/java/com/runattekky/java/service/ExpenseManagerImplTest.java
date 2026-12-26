@@ -1,6 +1,5 @@
 package com.runattekky.java.service;
 
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -11,7 +10,8 @@ import java.nio.file.Path;
 import java.time.Month;
 import java.time.ZoneId;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ExpenseManagerImplTest {
 
@@ -35,18 +35,39 @@ class ExpenseManagerImplTest {
 
   @Test
   void addExpense() {
+    expenseManager.addExpense("test1", 10);
+
+    var expense = expenseManager.getExpense(1);
+
+    assertEquals("test1", expense.getDescription());
+    assertEquals(10, expense.getAmount());
   }
 
   @Test
   void updateExpense() {
+    expenseManager.addExpense("test1", 10);
+    expenseManager.updateExpense(1, "test9", 5);
+
+    var expense = expenseManager.getExpense(1);
+
+    assertEquals("test9", expense.getDescription());
+    assertEquals(5, expense.getAmount());
   }
 
   @Test
   void deleteExpense() {
+    expenseManager.addExpense("test1", 10);
+    expenseManager.deleteExpense(1);
+    assertThrows(IllegalArgumentException.class, () -> expenseManager.getExpense(1));
   }
 
   @Test
   void getExpense() {
+    expenseManager.addExpense("test1", 10);
+    var expense = expenseManager.getExpense(1);
+
+    assertEquals("test1", expense.getDescription());
+    assertEquals(10, expense.getAmount());
   }
 
   @Test
