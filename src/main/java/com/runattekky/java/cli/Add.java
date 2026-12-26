@@ -18,7 +18,6 @@ public class Add implements Callable<Integer> {
   public Integer call() throws Exception {
     expenseManager.addExpense(description, amount);
     expenseManager.saveToStore();
-    System.out.println("Added expense with description: " + description + " amount: " + amount);
     return 0;
   }
 
