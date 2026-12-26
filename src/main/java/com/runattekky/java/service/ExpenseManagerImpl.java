@@ -50,7 +50,7 @@ public class ExpenseManagerImpl implements ExpenseManager {
 
       int maxExpenseId = expenses.stream()
               .mapToInt(Expense::getExpenseId)
-              .max().orElse(1);
+              .max().orElse(0);
 
       nextId = new AtomicInteger(maxExpenseId + 1);
 
