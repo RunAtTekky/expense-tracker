@@ -2,6 +2,8 @@ package com.runattekky.java.service;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.runattekky.java.entity.Expense;
 
 import java.io.IOException;
@@ -23,7 +25,9 @@ public class ExpenseManagerImpl implements ExpenseManager {
   AtomicInteger nextId = new AtomicInteger(1);
   Map<Integer, Expense> expenseMap = new HashMap<>();
 
-  ObjectMapper mapper = new ObjectMapper();
+  ObjectMapper mapper = new ObjectMapper()
+          .registerModule(new JavaTimeModule())
+          .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 
   private static Path FILE_PATH;
 
@@ -44,6 +48,15 @@ public class ExpenseManagerImpl implements ExpenseManager {
 
       String json = Files.readString(file);
       List<Expense> expenses = mapper.readValue(json, new TypeReference<List<Expense>>() {});
+
+      int maxExpenseId = expenses.stream()
+              .mapToInt(Expense::getExpenseId)
+              .max().orElse(1);
+
+      nextId = new AtomicInteger(maxExpenseId + 1);
+
+      System.out.println("These are the expenses loaded from file: " + file);
+      System.out.println(expenses);
 
       expenseMap = toExpenseMap(expenses);
     } catch (IOException e) {

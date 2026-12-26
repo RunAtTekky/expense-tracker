@@ -3,14 +3,15 @@ package com.runattekky.java.entity;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
-import java.util.Date;
 
 public class Expense {
   private int expenseId;
   private String description;
   private int amount;
-  private final Instant createdAt;
+  private Instant createdAt;
   private Instant updatedAt;
+
+  public Expense() {}
 
   public Expense(int expenseId, String description, int amount) {
     this.expenseId = expenseId;
