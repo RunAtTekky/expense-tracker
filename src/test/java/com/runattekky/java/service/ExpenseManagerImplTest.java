@@ -31,6 +31,13 @@ class ExpenseManagerImplTest {
 
   @Test
   void saveToStore() {
+    expenseManager.addExpense("test1", 10);
+    expenseManager.saveToStore();
+    expenseManager = new ExpenseManagerImpl(FILE_PATH);
+
+    var expense = expenseManager.getExpense(1);
+    assertEquals("test1", expense.getDescription());
+    assertEquals(10, expense.getAmount());
   }
 
   @Test

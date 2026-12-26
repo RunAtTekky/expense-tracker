@@ -35,6 +35,7 @@ public class ExpenseManagerImpl implements ExpenseManager {
   }
 
   ExpenseManagerImpl(Path file) {
+    FILE_PATH = file;
     try {
       // Create directory; silently fail if already exists
       Files.createDirectories(file.getParent());
