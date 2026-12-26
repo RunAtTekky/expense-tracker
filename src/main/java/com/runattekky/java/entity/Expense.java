@@ -1,15 +1,19 @@
 package com.runattekky.java.entity;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 
 public class Expense {
+  private int expenseId;
   private String description;
   private int amount;
-  private Instant createdAt;
+  private final Instant createdAt;
   private Instant updatedAt;
 
-  public Expense(String description, int amount) {
+  public Expense(int expenseId, String description, int amount) {
+    this.expenseId = expenseId;
     this.description = description;
     this.amount = amount;
     this.createdAt = Instant.now();
@@ -38,5 +42,11 @@ public class Expense {
 
   public Instant getUpdatedAt() {
     return updatedAt;
+  }
+
+  @Override
+  public String toString() {
+    LocalDate createdAtDate = LocalDate.ofInstant(createdAt, ZoneId.systemDefault());
+    return String.format("# %d\t\t%s\t%s\t\t\t%d", expenseId, createdAtDate, description, amount);
   }
 }
